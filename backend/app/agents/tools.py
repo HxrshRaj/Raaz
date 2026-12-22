@@ -22,6 +22,7 @@ from ..engine import game as game_svc
 from ..engine import reasoning
 from ..engine.clock import clock_known, fmt_seconds, to_rt_seconds
 from ..engine.state import SessionView
+from ..rag import graphrag
 from ..rag.embed import tokenize
 from ..rag.store import retrieve
 
@@ -73,6 +74,20 @@ class TravelArgs(_Args):
 class HypothesisArgs(_Args):
     culprit: str = Field(max_length=64)
     motive: str | None = Field(default=None, max_length=64)
+
+
+class NodeArgs(_Args):
+    entity: str = Field(min_length=1, max_length=120)
+    limit: int = Field(default=12, ge=1, le=30)
+
+
+class PathArgs(_Args):
+    a: str = Field(min_length=1, max_length=120)
+    b: str = Field(min_length=1, max_length=120)
+
+
+class PersonArgs(_Args):
+    person: str = Field(min_length=1, max_length=64)
 
 
 @dataclass
@@ -216,6 +231,42 @@ def t_evaluate_hypothesis(ctx: ToolContext, a: HypothesisArgs) -> dict[str, Any]
             "opposing": [x["name"] for x in ev["opposing"]], "open_questions": ev["open_questions"]}
 
 
+# ---- knowledge graph: always built from held evidence only, so an undiscovered item can neither appear nor be a hop
+def _graph(ctx: ToolContext) -> graphrag.CaseGraph:
+    v = ctx.view
+    return graphrag.build(v.case, frozenset(v.held), frozenset(k for k, d in v.found.items() if d.examined))
+
+
+def _node(cg: graphrag.CaseGraph, name: str) -> str:
+    node = cg.resolve(name)
+    if node is None:  # same message for "does not exist" and "not found yet": no existence oracle
+        raise ToolError(f"{name!r} is not in the graph of what the player holds")
+    return node
+
+
+def t_graph_neighbours(ctx: ToolContext, a: NodeArgs) -> dict[str, Any]:
+    cg = _graph(ctx)
+    node = _node(cg, a.entity)
+    rows = cg.neighbours(node)
+    return {"entity": cg.name(node), "total": len(rows),
+            "neighbours": [{k: r[k] for k in ("id", "name", "relation", "direction")} for r in rows[: a.limit]]}
+
+
+def t_graph_path(ctx: ToolContext, a: PathArgs) -> dict[str, Any]:
+    cg = _graph(ctx)
+    hops = cg.shortest_path(_node(cg, a.a), _node(cg, a.b))
+    return {"connected": hops is not None, "length": len(hops or []),
+            "path": [{"from": cg.name(h["from"]), "relation": h["relation"], "to": cg.name(h["to"])} for h in hops or []]}
+
+
+def t_who_knows(ctx: ToolContext, a: PersonArgs) -> dict[str, Any]:
+    cg = _graph(ctx)
+    node = _node(cg, a.person)
+    if not node.startswith("person:"):
+        raise ToolError(f"{a.person!r} is not a person")
+    return {"person": cg.name(node), "known_by": [{"name": r["name"], "says": r["says"]} for r in cg.who_knows(node)]}
+
+
 TOOLS: dict[str, tuple[type[BaseModel], Callable[[ToolContext, Any], dict[str, Any]]]] = {
     "search_evidence": (SearchEvidenceArgs, t_search_evidence),
     "get_evidence": (GetEvidenceArgs, t_get_evidence),
@@ -228,5 +279,8 @@ TOOLS: dict[str, tuple[type[BaseModel], Callable[[ToolContext, Any], dict[str, A
     "alibi_status": (NoArgs, t_alibis),
     "retrieve_documents": (DocsArgs, t_documents),
     "evaluate_hypothesis": (HypothesisArgs, t_evaluate_hypothesis),
+    "graph_neighbours": (NodeArgs, t_graph_neighbours),
+    "graph_path": (PathArgs, t_graph_path),
+    "who_knows": (PersonArgs, t_who_knows),
 }
 

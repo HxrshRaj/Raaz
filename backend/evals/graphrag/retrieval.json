@@ -1,0 +1,2192 @@
+{
+ "k": 5,
+ "graph": {
+  "nodes": 146,
+  "edges": 340,
+  "node_kinds": {
+   "person": 7,
+   "doc": 8,
+   "evidence": 55,
+   "location": 9,
+   "event": 9,
+   "term": 58
+  },
+  "text_units": 121,
+  "communities": [
+   36,
+   26,
+   21,
+   19,
+   17,
+   14,
+   12
+  ],
+  "build_ms": 81.4,
+  "modularity_5_seeds": {
+   "mean": 0.512,
+   "std": 0.002
+  }
+ },
+ "summary": {
+  "single": {
+   "hybrid": {
+    "n": 24,
+    "recall@3": 0.958,
+    "recall@5": 0.958,
+    "all_support@5": 0.958,
+    "retrieval_ms": 27.76
+   },
+   "graphrag_local": {
+    "n": 24,
+    "recall@3": 0.583,
+    "recall@5": 0.792,
+    "all_support@5": 0.792,
+    "retrieval_ms": 15.178
+   },
+   "hybrid+graph": {
+    "n": 24,
+    "recall@3": 0.958,
+    "recall@5": 0.958,
+    "all_support@5": 0.958,
+    "retrieval_ms": 33.437
+   }
+  },
+  "multi": {
+   "hybrid": {
+    "n": 20,
+    "recall@3": 0.65,
+    "recall@5": 0.675,
+    "all_support@5": 0.45,
+    "retrieval_ms": 27.429
+   },
+   "graphrag_local": {
+    "n": 20,
+    "recall@3": 0.4,
+    "recall@5": 0.675,
+    "all_support@5": 0.5,
+    "retrieval_ms": 15.53
+   },
+   "hybrid+graph": {
+    "n": 20,
+    "recall@3": 0.65,
+    "recall@5": 0.65,
+    "all_support@5": 0.4,
+    "retrieval_ms": 32.658
+   }
+  }
+ },
+ "rows": [
+  {
+   "set": "single",
+   "q": "why is the station clock wrong",
+   "system": "hybrid",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 28.135200001997873,
+   "refs": [
+    "doc:doc_briefing#2",
+    "doc:doc_briefing#1",
+    "ev:ev_t_gopal_clock",
+    "ev:ev_t_hari_clock",
+    "evx:ev_t_gopal_train"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "why is the station clock wrong",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 15.95669999733218,
+   "refs": [
+    "evx:ev_t_gopal_clock",
+    "ev:ev_t_gopal_clock",
+    "doc:doc_briefing#2",
+    "doc:doc_briefing#1",
+    "evx:ev_t_gopal_train"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "why is the station clock wrong",
+   "system": "hybrid+graph",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 34.05610000118031,
+   "refs": [
+    "doc:doc_briefing#2",
+    "doc:doc_briefing#1",
+    "ev:ev_t_gopal_clock",
+    "evx:ev_t_gopal_clock",
+    "doc:doc_briefing#0"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "which clock do the cameras use",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 29.820700001437217,
+   "refs": [
+    "evx:ev_clock_slow",
+    "doc:doc_clock_policy",
+    "evx:ev_cctv_waiting",
+    "doc:doc_forensics",
+    "evx:ev_t_gopal_clock"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "which clock do the cameras use",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 14.179400001012255,
+   "refs": [
+    "ev:ev_t_hari_clock",
+    "evx:ev_t_gopal_clock",
+    "evx:ev_t_hari_clock",
+    "ev:ev_t_gopal_clock",
+    "ev:ev_clock_slow"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "which clock do the cameras use",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 35.710100000869716,
+   "refs": [
+    "evx:ev_clock_slow",
+    "doc:doc_clock_policy",
+    "evx:ev_cctv_waiting",
+    "ev:ev_clock_slow",
+    "evx:ev_t_gopal_clock"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what is a platform ticket allowed to do",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 28.695500001049368,
+   "refs": [
+    "doc:doc_ticket_rules",
+    "ev:ev_ticket_stub",
+    "evx:ev_ticket_stub",
+    "evx:ev_ticket_log",
+    "doc:doc_clock_policy"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what is a platform ticket allowed to do",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 14.994500001193956,
+   "refs": [
+    "ev:ev_ticket_stub",
+    "evx:ev_ticket_stub",
+    "doc:doc_ticket_rules",
+    "evx:ev_ticket_log",
+    "ev:ev_ticket_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what is a platform ticket allowed to do",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.812800000509014,
+   "refs": [
+    "doc:doc_ticket_rules",
+    "ev:ev_ticket_stub",
+    "evx:ev_ticket_stub",
+    "evx:ev_ticket_log",
+    "ev:ev_ticket_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "can a platform ticket be used to travel",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 29.521199998271186,
+   "refs": [
+    "doc:doc_ticket_rules",
+    "evx:ev_ticket_stub",
+    "ev:ev_ticket_stub",
+    "evx:ev_ticket_log",
+    "doc:doc_clock_policy"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "can a platform ticket be used to travel",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 12.864000000263331,
+   "refs": [
+    "ev:ev_ticket_stub",
+    "evx:ev_ticket_stub",
+    "doc:doc_ticket_rules",
+    "evx:ev_ticket_log",
+    "ev:ev_ticket_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "can a platform ticket be used to travel",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.24389999781852,
+   "refs": [
+    "doc:doc_ticket_rules",
+    "evx:ev_ticket_stub",
+    "ev:ev_ticket_stub",
+    "evx:ev_ticket_log",
+    "ev:ev_ticket_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how can the carriage door be locked from outside",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 21.682400001736823,
+   "refs": [
+    "evx:ev_door_lock",
+    "doc:doc_lock_manual",
+    "ev:ev_door_lock",
+    "doc:doc_briefing#0",
+    "evx:ev_key"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how can the carriage door be locked from outside",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 11.035499999707099,
+   "refs": [
+    "ev:ev_door_lock",
+    "evx:ev_door_lock",
+    "doc:doc_lock_manual",
+    "evx:ev_key",
+    "ev:ev_key"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how can the carriage door be locked from outside",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 24.747600000409875,
+   "refs": [
+    "evx:ev_door_lock",
+    "doc:doc_lock_manual",
+    "ev:ev_door_lock",
+    "evx:ev_key",
+    "ev:ev_key"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "where is the spare key kept",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 27.46629999819561,
+   "refs": [
+    "evx:ev_key_register",
+    "evx:ev_door_lock",
+    "doc:doc_lock_manual",
+    "ev:ev_key_register",
+    "ev:ev_key"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "where is the spare key kept",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 20.12319999994361,
+   "refs": [
+    "ev:ev_key",
+    "evx:ev_key",
+    "evx:ev_key_register",
+    "ev:ev_key_register",
+    "ev:ev_door_lock"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "where is the spare key kept",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.2333000007784,
+   "refs": [
+    "evx:ev_key_register",
+    "evx:ev_door_lock",
+    "doc:doc_lock_manual",
+    "ev:ev_key_register",
+    "ev:ev_door_lock"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "when did Adrian's heart stop",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.621899998455774,
+   "refs": [
+    "ev:ev_watch",
+    "evx:ev_upi_ledger",
+    "evx:ev_cctv_waiting",
+    "doc:doc_forensics",
+    "evx:ev_watch"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "when did Adrian's heart stop",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 20.353100000647828,
+   "refs": [
+    "evx:ev_upi_ledger",
+    "evx:ev_cctv_waiting",
+    "ev:ev_watch",
+    "evx:ev_watch",
+    "ev:ev_cctv_waiting"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "when did Adrian's heart stop",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 42.068499999004416,
+   "refs": [
+    "ev:ev_watch",
+    "evx:ev_upi_ledger",
+    "evx:ev_cctv_waiting",
+    "evx:ev_watch",
+    "doc:doc_forensics"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how is time of death determined",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 30.477200001769233,
+   "refs": [
+    "doc:doc_forensics",
+    "evx:ev_watch",
+    "evx:ev_call_log",
+    "ev:ev_autopsy_prelim",
+    "evx:ev_t_tanvi_admission"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how is time of death determined",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 15.423199998622295,
+   "refs": [
+    "evx:ev_watch",
+    "evx:ev_call_log",
+    "evx:ev_cctv_waiting",
+    "ev:ev_watch",
+    "ev:ev_cctv_waiting"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how is time of death determined",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 36.48750000138534,
+   "refs": [
+    "doc:doc_forensics",
+    "evx:ev_watch",
+    "evx:ev_call_log",
+    "ev:ev_watch",
+    "evx:ev_t_tanvi_admission"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "was the Kosi passenger on time",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 21.62759999919217,
+   "refs": [
+    "ev:ev_register",
+    "ev:ev_stmt_hari_ontime",
+    "ev:ev_cctv_platform",
+    "evx:ev_stmt_rohan_alibi",
+    "evx:ev_signal_memo"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "was the Kosi passenger on time",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 13.986199999635573,
+   "refs": [
+    "evx:ev_timetable",
+    "ev:ev_timetable",
+    "evx:ev_signal_memo",
+    "ev:ev_register",
+    "ev:ev_signal_memo"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "was the Kosi passenger on time",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 26.610799999616574,
+   "refs": [
+    "ev:ev_register",
+    "ev:ev_stmt_hari_ontime",
+    "ev:ev_cctv_platform",
+    "evx:ev_register",
+    "evx:ev_cctv_platform"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "signal failure delayed the train",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 29.88529999856837,
+   "refs": [
+    "ev:ev_t_hari_admission",
+    "doc:doc_kosi",
+    "evx:ev_timetable",
+    "ev:ev_signal_memo",
+    "doc:doc_ticket_rules"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "signal failure delayed the train",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 15.459700000064913,
+   "refs": [
+    "doc:doc_kosi",
+    "evx:ev_timetable",
+    "ev:ev_signal_memo",
+    "evx:ev_signal_memo",
+    "ev:ev_t_gopal_train"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "signal failure delayed the train",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 36.04009999617119,
+   "refs": [
+    "ev:ev_t_hari_admission",
+    "doc:doc_kosi",
+    "evx:ev_timetable",
+    "evx:ev_t_hari_admission",
+    "ev:ev_timetable"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who bought tea at the stall",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 28.791000000637723,
+   "refs": [
+    "evx:ev_upi_ledger",
+    "ev:ev_stmt_tanvi_tea",
+    "evx:ev_stmt_tanvi_tea",
+    "evx:ev_tea_cups",
+    "doc:doc_briefing#1"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who bought tea at the stall",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 14.49769999817363,
+   "refs": [
+    "evx:ev_upi_ledger",
+    "ev:ev_upi_ledger",
+    "ev:ev_stmt_tanvi_tea",
+    "evx:ev_stmt_tanvi_tea",
+    "evx:ev_cctv_waiting"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who bought tea at the stall",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.77530000236584,
+   "refs": [
+    "evx:ev_upi_ledger",
+    "ev:ev_stmt_tanvi_tea",
+    "evx:ev_stmt_tanvi_tea",
+    "ev:ev_upi_ledger",
+    "evx:ev_tea_cups"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "lipstick on a clay cup",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 18.97399999870686,
+   "refs": [
+    "ev:ev_tea_cups",
+    "evx:ev_tea_cups",
+    "ev:ev_clock_slow",
+    "ev:ev_t_hari_clock",
+    "evx:ev_t_hari_clock"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "lipstick on a clay cup",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 11.893300001247553,
+   "refs": [
+    "ev:ev_t_hari_clock",
+    "evx:ev_t_hari_clock",
+    "ev:ev_t_gopal_clock",
+    "evx:ev_t_gopal_clock",
+    "ev:ev_clock_slow"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "lipstick on a clay cup",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 23.22730000014417,
+   "refs": [
+    "ev:ev_tea_cups",
+    "evx:ev_tea_cups",
+    "ev:ev_clock_slow",
+    "evx:ev_clock_slow",
+    "ev:ev_t_hari_clock"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "camera that was unplugged",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 26.254300002619857,
+   "refs": [
+    "ev:ev_maint_log",
+    "ev:ev_t_kabir_admission",
+    "evx:ev_maint_log",
+    "ev:ev_cam7_cable",
+    "ev:ev_cctv_platform"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "camera that was unplugged",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 13.344700000743615,
+   "refs": [
+    "ev:ev_maint_log",
+    "evx:ev_maint_log",
+    "ev:ev_t_kabir_admission",
+    "evx:ev_access_log",
+    "ev:ev_access_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "camera that was unplugged",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 32.96690000206581,
+   "refs": [
+    "ev:ev_maint_log",
+    "ev:ev_t_kabir_admission",
+    "evx:ev_maint_log",
+    "evx:ev_t_kabir_admission",
+    "ev:ev_cctv_waiting"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "badge records for the siding gate",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 28.548100002808496,
+   "refs": [
+    "evx:ev_access_log",
+    "doc:doc_layout#1",
+    "ev:ev_t_tanvi_sighting",
+    "ev:ev_sightline",
+    "ev:ev_t_kabir_admission"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "badge records for the siding gate",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 13.91190000140341,
+   "refs": [
+    "doc:doc_layout#1",
+    "doc:doc_layout#0",
+    "ev:ev_t_kabir_admission",
+    "evx:ev_upi_ledger",
+    "evx:ev_access_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "badge records for the siding gate",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.38760000062757,
+   "refs": [
+    "evx:ev_access_log",
+    "doc:doc_layout#1",
+    "ev:ev_t_tanvi_sighting",
+    "ev:ev_access_log",
+    "doc:doc_layout#0"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "text messages on Adrian's phone",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 28.906499999720836,
+   "refs": [
+    "evx:ev_sms_thread",
+    "ev:ev_sms_thread",
+    "evx:ev_threat_email",
+    "evx:ev_t_tanvi_sighting",
+    "ev:ev_t_gopal_clock"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "text messages on Adrian's phone",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 15.320300000894349,
+   "refs": [
+    "evx:ev_threat_email",
+    "evx:ev_sms_thread",
+    "evx:ev_t_tanvi_sighting",
+    "ev:ev_sms_thread",
+    "ev:ev_t_tanvi_sighting"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "text messages on Adrian's phone",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.6322000004875,
+   "refs": [
+    "evx:ev_sms_thread",
+    "ev:ev_sms_thread",
+    "evx:ev_threat_email",
+    "ev:ev_threat_email",
+    "evx:ev_t_tanvi_sighting"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who was the unsaved number registered to",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 21.82829999946989,
+   "refs": [
+    "ev:ev_sms_thread",
+    "evx:ev_sms_thread",
+    "evx:ev_threat_email",
+    "evx:ev_sim_record",
+    "ev:ev_ledger_kaveri"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who was the unsaved number registered to",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 8.754999998927815,
+   "refs": [
+    "ev:ev_sms_thread",
+    "evx:ev_sms_thread",
+    "evx:ev_threat_email",
+    "ev:ev_threat_email",
+    "evx:ev_sim_record"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who was the unsaved number registered to",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 25.248099998862017,
+   "refs": [
+    "ev:ev_sms_thread",
+    "evx:ev_sms_thread",
+    "evx:ev_threat_email",
+    "ev:ev_threat_email",
+    "evx:ev_sim_record"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "patent for the Pathfinder engine",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 27.34029999919585,
+   "refs": [
+    "ev:ev_patent",
+    "ev:ev_sale_agreement",
+    "doc:doc_valecore_press",
+    "ev:ev_newspaper",
+    "evx:ev_dismissal"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "patent for the Pathfinder engine",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 14.143899999908172,
+   "refs": [
+    "ev:ev_sale_agreement",
+    "doc:doc_valecore_press",
+    "evx:ev_sale_agreement",
+    "ev:ev_patent",
+    "evx:ev_patent"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "patent for the Pathfinder engine",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 32.74989999772515,
+   "refs": [
+    "ev:ev_patent",
+    "ev:ev_sale_agreement",
+    "doc:doc_valecore_press",
+    "evx:ev_patent",
+    "evx:ev_sale_agreement"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "threatening email to the founder",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 29.98239999942598,
+   "refs": [
+    "evx:ev_threat_email",
+    "doc:doc_valecore_press",
+    "ev:ev_threat_email",
+    "doc:doc_briefing#0",
+    "ev:ev_sms_thread"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "threatening email to the founder",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 25.079699997149874,
+   "refs": [
+    "doc:doc_valecore_press",
+    "ev:ev_sale_agreement",
+    "evx:ev_sale_agreement",
+    "evx:ev_threat_email",
+    "doc:doc_briefing#0"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "threatening email to the founder",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 35.49090000160504,
+   "refs": [
+    "evx:ev_threat_email",
+    "doc:doc_valecore_press",
+    "ev:ev_threat_email",
+    "ev:ev_sale_agreement",
+    "ev:ev_sms_thread"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "money transferred to Kaveri Holdings",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 30.999700000393204,
+   "refs": [
+    "ev:ev_ledger_kaveri",
+    "ev:ev_t_meera_kaveri",
+    "ev:ev_bank_slip",
+    "evx:ev_t_meera_kaveri",
+    "evx:ev_ledger_kaveri"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "money transferred to Kaveri Holdings",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 18.70269999926677,
+   "refs": [
+    "ev:ev_bank_slip",
+    "ev:ev_t_meera_kaveri",
+    "evx:ev_t_meera_kaveri",
+    "evx:ev_bank_slip",
+    "ev:ev_ledger_kaveri"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "money transferred to Kaveri Holdings",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 37.48450000057346,
+   "refs": [
+    "ev:ev_ledger_kaveri",
+    "ev:ev_t_meera_kaveri",
+    "ev:ev_bank_slip",
+    "evx:ev_ledger_kaveri",
+    "evx:ev_t_meera_kaveri"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what did the police surgeon conclude",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 32.28479999961564,
+   "refs": [
+    "evx:ev_autopsy_prelim",
+    "doc:doc_forensics",
+    "ev:ev_autopsy_prelim",
+    "doc:doc_briefing#0",
+    "doc:doc_briefing#1"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what did the police surgeon conclude",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 19.149499999912223,
+   "refs": [
+    "doc:doc_briefing#0",
+    "doc:doc_briefing#1",
+    "doc:doc_briefing#2",
+    "doc:doc_layout#0",
+    "evx:ev_autopsy_prelim"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what did the police surgeon conclude",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 41.142199999740114,
+   "refs": [
+    "evx:ev_autopsy_prelim",
+    "doc:doc_forensics",
+    "ev:ev_autopsy_prelim",
+    "doc:doc_briefing#0",
+    "doc:doc_briefing#1"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "olive coloured raincoat button",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 33.68200000113575,
+   "refs": [
+    "evx:ev_button",
+    "evx:ev_gate_thread",
+    "ev:ev_t_tanvi_sighting",
+    "ev:ev_button",
+    "evx:ev_t_tanvi_sighting"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "olive coloured raincoat button",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 14.659299999038922,
+   "refs": [
+    "evx:ev_gate_thread",
+    "ev:ev_t_tanvi_sighting",
+    "ev:ev_gate_thread",
+    "evx:ev_t_tanvi_sighting",
+    "ev:ev_t_gopal_olive"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "olive coloured raincoat button",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 39.266800002224045,
+   "refs": [
+    "evx:ev_button",
+    "evx:ev_gate_thread",
+    "ev:ev_t_tanvi_sighting",
+    "ev:ev_button",
+    "ev:ev_gate_thread"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what weapon was used",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 29.00029999727849,
+   "refs": [
+    "evx:ev_autopsy_prelim",
+    "evx:ev_paperweight",
+    "ev:ev_paperweight",
+    "evx:ev_ledger_kaveri",
+    "evx:ev_access_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what weapon was used",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 14.593099997000536,
+   "refs": [
+    "evx:ev_ledger_kaveri",
+    "evx:ev_t_tanvi_pendrive",
+    "ev:ev_ledger_kaveri",
+    "evx:ev_call_log",
+    "ev:ev_call_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "what weapon was used",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 35.22739999607438,
+   "refs": [
+    "evx:ev_autopsy_prelim",
+    "evx:ev_paperweight",
+    "ev:ev_paperweight",
+    "ev:ev_autopsy_prelim",
+    "evx:ev_ledger_kaveri"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how far is the tea stall from the siding gate",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 29.74969999922905,
+   "refs": [
+    "doc:doc_layout#1",
+    "doc:doc_layout#0",
+    "evx:ev_upi_ledger",
+    "ev:ev_stmt_tanvi_tea",
+    "ev:ev_t_tanvi_sighting"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how far is the tea stall from the siding gate",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 11.99579999956768,
+   "refs": [
+    "doc:doc_layout#1",
+    "doc:doc_layout#0",
+    "ev:ev_t_gopal_olive",
+    "evx:ev_upi_ledger",
+    "evx:ev_t_gopal_olive"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "how far is the tea stall from the siding gate",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 32.947100000455976,
+   "refs": [
+    "doc:doc_layout#1",
+    "doc:doc_layout#0",
+    "evx:ev_upi_ledger",
+    "ev:ev_upi_ledger",
+    "ev:ev_access_log"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who is the journalist writing about the sale",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 17.959199998585973,
+   "refs": [
+    "ev:ev_newspaper",
+    "doc:doc_briefing#1",
+    "doc:doc_valecore_press",
+    "doc:doc_briefing#2",
+    "evx:ev_ticket_stub"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who is the journalist writing about the sale",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 13.849899998604087,
+   "refs": [
+    "ev:ev_signal_memo",
+    "doc:doc_briefing#1",
+    "doc:doc_briefing#0",
+    "doc:doc_briefing#2",
+    "evx:ev_signal_memo"
+   ]
+  },
+  {
+   "set": "single",
+   "q": "who is the journalist writing about the sale",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 23.942999996506842,
+   "refs": [
+    "ev:ev_newspaper",
+    "doc:doc_briefing#1",
+    "doc:doc_valecore_press",
+    "evx:ev_newspaper",
+    "doc:doc_briefing#0"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Whose brother texted Adrian from the number ending 04417?",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 27.462099998956546,
+   "refs": [
+    "evx:ev_sim_record",
+    "ev:ev_sms_thread",
+    "ev:ev_sim_record",
+    "ev:ev_t_rohan_admission",
+    "evx:ev_threat_email"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Whose brother texted Adrian from the number ending 04417?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 17.49569999810774,
+   "refs": [
+    "ev:ev_sms_thread",
+    "ev:ev_t_rohan_admission",
+    "evx:ev_sms_thread",
+    "evx:ev_t_rohan_admission",
+    "evx:ev_sim_record"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Whose brother texted Adrian from the number ending 04417?",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 32.44310000081896,
+   "refs": [
+    "evx:ev_sim_record",
+    "ev:ev_sms_thread",
+    "ev:ev_sim_record",
+    "evx:ev_sms_thread",
+    "ev:ev_t_rohan_admission"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which company did the director of Kaveri Holdings help found?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 27.46090000073309,
+   "refs": [
+    "ev:ev_ledger_kaveri",
+    "ev:ev_t_meera_kaveri",
+    "evx:ev_ledger_kaveri",
+    "ev:ev_t_tanvi_pendrive",
+    "evx:ev_t_meera_kaveri"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which company did the director of Kaveri Holdings help found?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 14.362999998411397,
+   "refs": [
+    "ev:ev_ledger_kaveri",
+    "ev:ev_t_tanvi_pendrive",
+    "evx:ev_ledger_kaveri",
+    "ev:ev_t_meera_kaveri",
+    "ev:ev_bank_slip"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which company did the director of Kaveri Holdings help found?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 33.34560000075726,
+   "refs": [
+    "ev:ev_ledger_kaveri",
+    "ev:ev_t_meera_kaveri",
+    "evx:ev_ledger_kaveri",
+    "evx:ev_t_meera_kaveri",
+    "ev:ev_t_tanvi_pendrive"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who bought the platform ticket whose stub was found in the carriage?",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 28.095800000301097,
+   "refs": [
+    "evx:ev_ticket_stub",
+    "evx:ev_ticket_log",
+    "ev:ev_ticket_stub",
+    "doc:doc_ticket_rules",
+    "ev:ev_ticket_log"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who bought the platform ticket whose stub was found in the carriage?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 13.768900000286521,
+   "refs": [
+    "evx:ev_ticket_stub",
+    "ev:ev_ticket_stub",
+    "doc:doc_ticket_rules",
+    "evx:ev_ticket_log",
+    "ev:ev_ticket_log"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who bought the platform ticket whose stub was found in the carriage?",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.05980000025011,
+   "refs": [
+    "evx:ev_ticket_stub",
+    "evx:ev_ticket_log",
+    "ev:ev_ticket_stub",
+    "ev:ev_ticket_log",
+    "doc:doc_ticket_rules"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "At what real time was ticket PT-0412 sold, given the station clock error?",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 25.350500000058673,
+   "refs": [
+    "evx:ev_ticket_stub",
+    "evx:ev_ticket_log",
+    "evx:ev_clock_slow",
+    "doc:doc_clock_policy",
+    "evx:ev_t_gopal_olive"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "At what real time was ticket PT-0412 sold, given the station clock error?",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 11.539900002389913,
+   "refs": [
+    "evx:ev_clock_slow",
+    "ev:ev_clock_slow",
+    "evx:ev_ticket_stub",
+    "ev:ev_ticket_stub",
+    "doc:doc_clock_policy"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "At what real time was ticket PT-0412 sold, given the station clock error?",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 28.318299999227747,
+   "refs": [
+    "evx:ev_ticket_stub",
+    "evx:ev_ticket_log",
+    "evx:ev_clock_slow",
+    "ev:ev_ticket_stub",
+    "ev:ev_clock_slow"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Where was the person who paid for tea at 22:58 supposed to be, according to their own statement?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 17.229500001121778,
+   "refs": [
+    "evx:ev_upi_ledger",
+    "evx:ev_stmt_rohan_alibi",
+    "evx:ev_ticket_stub",
+    "evx:ev_cctv_platform",
+    "doc:doc_briefing#0"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Where was the person who paid for tea at 22:58 supposed to be, according to their own statement?",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 14.351099998748396,
+   "refs": [
+    "doc:doc_briefing#1",
+    "doc:doc_briefing#0",
+    "doc:doc_briefing#2",
+    "doc:doc_layout#0",
+    "evx:ev_upi_ledger"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Where was the person who paid for tea at 22:58 supposed to be, according to their own statement?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 23.414899998897454,
+   "refs": [
+    "evx:ev_upi_ledger",
+    "evx:ev_stmt_rohan_alibi",
+    "evx:ev_ticket_stub",
+    "ev:ev_upi_ledger",
+    "ev:ev_stmt_rohan_alibi"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which key locked the carriage, and where was it found?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 30.94740000233287,
+   "refs": [
+    "ev:ev_door_lock",
+    "evx:ev_key_register",
+    "evx:ev_door_lock",
+    "evx:ev_key",
+    "doc:doc_briefing#0"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which key locked the carriage, and where was it found?",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 21.287499999743886,
+   "refs": [
+    "evx:ev_key",
+    "ev:ev_key",
+    "evx:ev_key_register",
+    "ev:ev_door_lock",
+    "evx:ev_door_lock"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which key locked the carriage, and where was it found?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 35.470400001941016,
+   "refs": [
+    "ev:ev_door_lock",
+    "evx:ev_key_register",
+    "evx:ev_door_lock",
+    "ev:ev_key_register",
+    "evx:ev_key"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Why could the spare key not have been used to lock the saloon?",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 28.029099998093443,
+   "refs": [
+    "doc:doc_lock_manual",
+    "evx:ev_door_lock",
+    "ev:ev_key_register",
+    "evx:ev_key_register",
+    "doc:doc_briefing#0"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Why could the spare key not have been used to lock the saloon?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 18.604699998832075,
+   "refs": [
+    "evx:ev_door_lock",
+    "ev:ev_door_lock",
+    "doc:doc_lock_manual",
+    "evx:ev_key_register",
+    "ev:ev_t_rohan_confession"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Why could the spare key not have been used to lock the saloon?",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 34.3341000007058,
+   "refs": [
+    "doc:doc_lock_manual",
+    "evx:ev_door_lock",
+    "ev:ev_key_register",
+    "ev:ev_door_lock",
+    "evx:ev_key_register"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which piece of clothing links the saloon armchair to the siding gate?",
+   "system": "hybrid",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 32.178000001295004,
+   "refs": [
+    "doc:doc_layout#1",
+    "ev:ev_sightline",
+    "evx:ev_access_log",
+    "evx:ev_upi_ledger",
+    "ev:ev_siding_receipt"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which piece of clothing links the saloon armchair to the siding gate?",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 14.667200000985758,
+   "refs": [
+    "doc:doc_layout#1",
+    "doc:doc_layout#0",
+    "evx:ev_upi_ledger",
+    "evx:ev_access_log",
+    "ev:ev_t_kabir_admission"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which piece of clothing links the saloon armchair to the siding gate?",
+   "system": "hybrid+graph",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 35.41949999998906,
+   "refs": [
+    "doc:doc_layout#1",
+    "ev:ev_sightline",
+    "evx:ev_access_log",
+    "doc:doc_layout#0",
+    "evx:ev_sightline"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Two witnesses saw the man in the olive raincoat. Who are they?",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 25.87370000037481,
+   "refs": [
+    "ev:ev_t_tanvi_sighting",
+    "evx:ev_t_tanvi_sighting",
+    "ev:ev_t_gopal_olive",
+    "evx:ev_gate_thread",
+    "evx:ev_button"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Two witnesses saw the man in the olive raincoat. Who are they?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 15.24250000147731,
+   "refs": [
+    "ev:ev_t_tanvi_sighting",
+    "evx:ev_t_tanvi_sighting",
+    "evx:ev_gate_thread",
+    "ev:ev_t_gopal_olive",
+    "ev:ev_gate_thread"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Two witnesses saw the man in the olive raincoat. Who are they?",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 31.456500000786036,
+   "refs": [
+    "ev:ev_t_tanvi_sighting",
+    "evx:ev_t_tanvi_sighting",
+    "ev:ev_t_gopal_olive",
+    "evx:ev_t_gopal_olive",
+    "evx:ev_gate_thread"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who drank tea in the saloon with Adrian, and who sold it?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 29.05770000143093,
+   "refs": [
+    "ev:ev_t_tanvi_admission",
+    "ev:ev_t_rohan_admission",
+    "ev:ev_t_kabir_voices",
+    "evx:ev_t_kabir_voices",
+    "doc:doc_briefing#0"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who drank tea in the saloon with Adrian, and who sold it?",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 15.011899999080924,
+   "refs": [
+    "doc:doc_briefing#0",
+    "doc:doc_briefing#1",
+    "doc:doc_briefing#2",
+    "ev:ev_t_rohan_admission",
+    "evx:ev_t_rohan_admission"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who drank tea in the saloon with Adrian, and who sold it?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 34.78080000058981,
+   "refs": [
+    "ev:ev_t_tanvi_admission",
+    "ev:ev_t_rohan_admission",
+    "ev:ev_t_kabir_voices",
+    "evx:ev_t_tanvi_admission",
+    "evx:ev_t_rohan_admission"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who signed off a camera as OK while its cable was unplugged?",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 28.149099998699967,
+   "refs": [
+    "ev:ev_maint_log",
+    "ev:ev_cam7_cable",
+    "evx:ev_maint_log",
+    "evx:ev_cctv_waiting",
+    "ev:ev_cctv_waiting"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who signed off a camera as OK while its cable was unplugged?",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 14.261500000429805,
+   "refs": [
+    "evx:ev_cctv_waiting",
+    "ev:ev_cctv_waiting",
+    "evx:ev_upi_ledger",
+    "ev:ev_maint_log",
+    "evx:ev_maint_log"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who signed off a camera as OK while its cable was unplugged?",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 33.801699999457924,
+   "refs": [
+    "ev:ev_maint_log",
+    "ev:ev_cam7_cable",
+    "evx:ev_maint_log",
+    "evx:ev_cam7_cable",
+    "evx:ev_cctv_waiting"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who changed the departure time in the working register, and when did the train really leave by station time?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 28.30549999998766,
+   "refs": [
+    "ev:ev_register",
+    "evx:ev_clock_slow",
+    "ev:ev_stmt_hari_ontime",
+    "evx:ev_register",
+    "doc:doc_kosi"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who changed the departure time in the working register, and when did the train really leave by station time?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 15.839899999264162,
+   "refs": [
+    "ev:ev_register",
+    "doc:doc_kosi",
+    "evx:ev_signal_memo",
+    "evx:ev_timetable",
+    "ev:ev_signal_memo"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Who changed the departure time in the working register, and when did the train really leave by station time?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 34.829599997465266,
+   "refs": [
+    "ev:ev_register",
+    "evx:ev_clock_slow",
+    "ev:ev_stmt_hari_ontime",
+    "evx:ev_register",
+    "ev:ev_clock_slow"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Whose lab notebooks are attached to the patent that Adrian filed, and what job did they hold at Valecore?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 31.45289999883971,
+   "refs": [
+    "ev:ev_patent",
+    "evx:ev_patent",
+    "ev:ev_threat_email",
+    "doc:doc_valecore_press",
+    "doc:doc_briefing#0"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Whose lab notebooks are attached to the patent that Adrian filed, and what job did they hold at Valecore?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 15.59360000101151,
+   "refs": [
+    "ev:ev_patent",
+    "doc:doc_valecore_press",
+    "ev:ev_sale_agreement",
+    "evx:ev_patent",
+    "doc:doc_briefing#1"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Whose lab notebooks are attached to the patent that Adrian filed, and what job did they hold at Valecore?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 36.787299999559764,
+   "refs": [
+    "ev:ev_patent",
+    "evx:ev_patent",
+    "ev:ev_threat_email",
+    "evx:ev_threat_email",
+    "doc:doc_valecore_press"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "What did the arguing voice accuse Adrian of, and whose notebooks support that claim?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 22.132800000690622,
+   "refs": [
+    "evx:ev_patent",
+    "ev:ev_threat_email",
+    "ev:ev_patent",
+    "ev:ev_t_kabir_voices",
+    "evx:ev_t_kabir_voices"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "What did the arguing voice accuse Adrian of, and whose notebooks support that claim?",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 11.870800000906456,
+   "refs": [
+    "evx:ev_upi_ledger",
+    "evx:ev_cctv_waiting",
+    "evx:ev_t_tanvi_pendrive",
+    "evx:ev_patent",
+    "ev:ev_t_tanvi_pendrive"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "What did the arguing voice accuse Adrian of, and whose notebooks support that claim?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 26.816400000825524,
+   "refs": [
+    "evx:ev_patent",
+    "ev:ev_threat_email",
+    "ev:ev_patent",
+    "evx:ev_threat_email",
+    "evx:ev_t_tanvi_pendrive"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which statement about a phone call is contradicted by Adrian's call log, and how long was the call really?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 27.81410000170581,
+   "refs": [
+    "evx:ev_call_log",
+    "evx:ev_sms_thread",
+    "evx:ev_t_meera_admission",
+    "evx:ev_stmt_meera_call",
+    "evx:ev_t_tanvi_sighting"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which statement about a phone call is contradicted by Adrian's call log, and how long was the call really?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 14.688200000819052,
+   "refs": [
+    "evx:ev_call_log",
+    "ev:ev_call_log",
+    "evx:ev_t_tanvi_sighting",
+    "ev:ev_cctv_waiting",
+    "ev:ev_t_tanvi_sighting"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which statement about a phone call is contradicted by Adrian's call log, and how long was the call really?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 33.8701000000583,
+   "refs": [
+    "evx:ev_call_log",
+    "evx:ev_sms_thread",
+    "evx:ev_t_meera_admission",
+    "ev:ev_call_log",
+    "ev:ev_sms_thread"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which documents did Adrian give the journalist, and who controls that company?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 27.64999999999418,
+   "refs": [
+    "doc:doc_forensics",
+    "ev:ev_t_tanvi_pendrive",
+    "evx:ev_cctv_waiting",
+    "doc:doc_briefing#1",
+    "evx:ev_bank_slip"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which documents did Adrian give the journalist, and who controls that company?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 14.362400001118658,
+   "refs": [
+    "evx:ev_cctv_waiting",
+    "ev:ev_t_tanvi_pendrive",
+    "ev:ev_cctv_waiting",
+    "evx:ev_upi_ledger",
+    "evx:ev_t_tanvi_pendrive"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which documents did Adrian give the journalist, and who controls that company?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 30.733100000361446,
+   "refs": [
+    "doc:doc_forensics",
+    "ev:ev_t_tanvi_pendrive",
+    "evx:ev_cctv_waiting",
+    "evx:ev_t_tanvi_pendrive",
+    "ev:ev_cctv_waiting"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "What did the stationmaster receive money for, and which object on the siding does it explain?",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 30.559899998479523,
+   "refs": [
+    "evx:ev_siding_receipt",
+    "evx:ev_access_log",
+    "evx:ev_autopsy_prelim",
+    "doc:doc_briefing#1",
+    "ev:ev_siding_receipt"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "What did the stationmaster receive money for, and which object on the siding does it explain?",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 17.581300002348144,
+   "refs": [
+    "doc:doc_briefing#1",
+    "doc:doc_briefing#0",
+    "doc:doc_layout#0",
+    "doc:doc_briefing#2",
+    "evx:ev_siding_receipt"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "What did the stationmaster receive money for, and which object on the siding does it explain?",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 35.102899997582426,
+   "refs": [
+    "evx:ev_siding_receipt",
+    "evx:ev_access_log",
+    "evx:ev_autopsy_prelim",
+    "ev:ev_siding_receipt",
+    "ev:ev_access_log"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Was the stationmaster on camera at the real time Adrian's heart was about to stop?",
+   "system": "hybrid",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 27.57019999990007,
+   "refs": [
+    "evx:ev_cctv_waiting",
+    "evx:ev_watch",
+    "evx:ev_clock_slow",
+    "evx:ev_upi_ledger",
+    "doc:doc_forensics"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Was the stationmaster on camera at the real time Adrian's heart was about to stop?",
+   "system": "graphrag_local",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 19.86639999813633,
+   "refs": [
+    "evx:ev_cctv_waiting",
+    "evx:ev_upi_ledger",
+    "evx:ev_watch",
+    "ev:ev_cctv_waiting",
+    "ev:ev_watch"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Was the stationmaster on camera at the real time Adrian's heart was about to stop?",
+   "system": "hybrid+graph",
+   "recall@3": 0.5,
+   "recall@5": 0.5,
+   "all_support@5": 0.0,
+   "retrieval_ms": 33.24110000176006,
+   "refs": [
+    "evx:ev_cctv_waiting",
+    "evx:ev_watch",
+    "evx:ev_clock_slow",
+    "ev:ev_cctv_waiting",
+    "ev:ev_watch"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which threat in Rohan's email matches the text from the unsaved number?",
+   "system": "hybrid",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 25.33889999904204,
+   "refs": [
+    "evx:ev_threat_email",
+    "ev:ev_sms_thread",
+    "evx:ev_sms_thread",
+    "ev:ev_threat_email",
+    "evx:ev_sim_record"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which threat in Rohan's email matches the text from the unsaved number?",
+   "system": "graphrag_local",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 16.011100000469014,
+   "refs": [
+    "evx:ev_threat_email",
+    "ev:ev_sms_thread",
+    "evx:ev_sms_thread",
+    "ev:ev_threat_email",
+    "evx:ev_sim_record"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which threat in Rohan's email matches the text from the unsaved number?",
+   "system": "hybrid+graph",
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "all_support@5": 1.0,
+   "retrieval_ms": 31.3780999968003,
+   "refs": [
+    "evx:ev_threat_email",
+    "ev:ev_sms_thread",
+    "evx:ev_sms_thread",
+    "ev:ev_threat_email",
+    "evx:ev_t_tanvi_sighting"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which object killed Adrian and who admits picking it up?",
+   "system": "hybrid",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 27.93059999748948,
+   "refs": [
+    "ev:ev_t_rohan_admission",
+    "evx:ev_watch",
+    "ev:ev_t_tanvi_admission",
+    "doc:doc_briefing#0",
+    "evx:ev_t_rohan_admission"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which object killed Adrian and who admits picking it up?",
+   "system": "graphrag_local",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 14.198699998814845,
+   "refs": [
+    "doc:doc_briefing#0",
+    "doc:doc_briefing#1",
+    "ev:ev_t_rohan_admission",
+    "doc:doc_briefing#2",
+    "evx:ev_t_rohan_admission"
+   ]
+  },
+  {
+   "set": "multi",
+   "q": "Which object killed Adrian and who admits picking it up?",
+   "system": "hybrid+graph",
+   "recall@3": 0.0,
+   "recall@5": 0.0,
+   "all_support@5": 0.0,
+   "retrieval_ms": 33.56149999672198,
+   "refs": [
+    "ev:ev_t_rohan_admission",
+    "evx:ev_watch",
+    "ev:ev_t_tanvi_admission",
+    "evx:ev_t_rohan_admission",
+    "ev:ev_watch"
+   ]
+  }
+ ]
+}

@@ -24,6 +24,8 @@ No load, accessibility-audit or security-penetration testing was done.
 * Dialogue quality with a real LLM is untested here; the leak scan is phrase-based (`leak_markers`), so a paraphrased
   leak could pass. Structural defences (no secrets in prompts) are the primary safeguard.
 * RAG uses a hashing embedder (no learned semantics) and no pgvector index; fine at this scale only.
+* GraphRAG did not clearly beat hybrid search on one small case ([results](RAG_AND_AGENTS.md#graphrag-vs-hybrid-rag)); its
+  graph comes from rules, not LLM extraction.
 * The PyTorch model underperforms the classical baselines on the available data (documented in ML.md). The lead-ranking
   label is a simulation proxy; anomaly detection is evaluated on synthetic faults only.
 * Agent runs are deterministic pipelines (no LLM planning) and don't resume after a process restart.

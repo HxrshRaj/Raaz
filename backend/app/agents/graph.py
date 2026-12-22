@@ -29,7 +29,7 @@ from .tools import ToolContext, ToolDenied, ToolError
 
 log = get_logger("raaz.agents")
 
-TASKS = ("evidence", "timeline", "witness", "research", "hypothesis")
+TASKS = ("evidence", "timeline", "witness", "research", "hypothesis", "relations")
 
 
 class AgentState(BaseModel):
@@ -111,6 +111,10 @@ def _summ(name: str, res: dict[str, Any]) -> str:
         return f"{len(res['statements'])} statement(s) on record for {res['character']}"
     if name == "retrieve_documents":
         return f"{len(res['documents'])} document excerpt(s) retrieved"
+    if name == "who_knows":
+        return f"{len(res['known_by'])} person(s) know {res['person']}"
+    if name == "graph_path":
+        return f"connected in {res['length']} hop(s)" if res["connected"] else "no connection in the held records"
     if name == "alibi_status":
         return "alibi status: " + ", ".join(f"{k}={v}" for k, v in res["alibis"].items())
     return "ok"
@@ -130,6 +134,8 @@ def n_planner(r: Runner, s: AgentState) -> str:
         tasks.append("research")
     if any(w in q for w in ("suspect", "who", "theory", "hypothesis", "culprit", "motive")):
         tasks.append("hypothesis")
+    if any(w in q for w in ("who knows", "knows", "connect", "linked", "link between", "relationship")):
+        tasks.insert(0, "relations")
     if not tasks:
         tasks = ["evidence", "timeline", "witness"]
     s.tasks = list(dict.fromkeys(tasks))[:5]
@@ -186,6 +192,17 @@ def n_witness(r: Runner, s: AgentState) -> str:
 
 
 def n_research(r: Runner, s: AgentState) -> str:
+    if "relations" in s.tasks:
+        for ck in s.focus_people[:2]:
+            res = r.tool("research_agent", "who_knows", {"person": ck})
+            if res and res["known_by"]:
+                s.findings.insert(0, {"kind": "observed", "text": f"{res['person']} is known to "
+                                      + ", ".join(k["name"] for k in res["known_by"]) + ".", "refs": []})
+        if len(s.focus_people) >= 2:
+            p = r.tool("research_agent", "graph_path", {"a": s.focus_people[0], "b": s.focus_people[1]})
+            if p and p["path"]:
+                s.findings.insert(0, {"kind": "observed", "text": "Shortest link in your records: " + "; ".join(
+                    f"{h['from']} -{h['relation']}-> {h['to']}" for h in p["path"]) + ".", "refs": []})
     if "research" in s.tasks or "evidence" in s.tasks:
         res = r.tool("research_agent", "retrieve_documents", {"query": s.question, "k": 3})
         s.documents = (res or {}).get("documents", [])

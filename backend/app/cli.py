@@ -4,6 +4,7 @@
     python -m app.cli train-ml      train + evaluate every ML component (writes artifacts, records experiments)
     python -m app.cli validate-case static integrity checks of every case package
     python -m app.cli rag-eval      retrieval quality on the hand-labelled query set
+    python -m app.cli graph-eval    hybrid RAG vs GraphRAG vs hybrid + graph expansion (retrieval only, no LLM)
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--no-torch", action="store_true")
     sub.add_parser("validate-case")
     sub.add_parser("rag-eval")
+    sub.add_parser("graph-eval")
     a = ap.parse_args(argv)
 
     if a.cmd == "validate-case":
@@ -50,6 +52,13 @@ def main(argv: list[str] | None = None) -> int:
 
         with SessionLocal() as db:
             print(json.dumps(evaluate(db).as_dict(), indent=2))
+    elif a.cmd == "graph-eval":
+        from .db import SessionLocal
+        from .rag.graph_eval import run
+
+        with SessionLocal() as db:
+            res = run(db)
+        print(json.dumps({"graph": res["graph"], "summary": res["summary"]}, indent=2))
     return 0
 
 

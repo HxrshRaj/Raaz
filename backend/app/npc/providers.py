@@ -10,6 +10,7 @@ import random
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from typing import Any
 
 from .. import metrics
 from ..config import get_settings
@@ -93,7 +94,8 @@ class OpenAICompatProvider(LLMProvider):
     def complete(self, system, messages, *, max_tokens, temperature, timeout):
         o = self._openai
         t0 = time.perf_counter()
-        msgs = [{"role": "system", "content": system}, *messages]
+        # openai types this as a union of TypedDicts; these are the same plain role/content dicts
+        msgs: Any = [{"role": "system", "content": system}, *messages]
         try:
             try:
                 r = self.client.chat.completions.create(model=self.model, messages=msgs, max_tokens=max_tokens,

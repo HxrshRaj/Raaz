@@ -1,0 +1,86 @@
+[
+ {
+  "set": "single",
+  "q": "was the Kosi passenger on time",
+  "system": "hybrid+graph",
+  "correct": 0,
+  "why": "says the train left earlier than the register; it left later"
+ },
+ {
+  "set": "single",
+  "q": "text messages on Adrian's phone",
+  "system": "hybrid",
+  "correct": 1,
+  "why": "right; the key wanted 10:45, the answer says 22:45"
+ },
+ {
+  "set": "single",
+  "q": "text messages on Adrian's phone",
+  "system": "hybrid+graph",
+  "correct": 1,
+  "why": "right; the key wanted 10:45, the answer says 22:45"
+ },
+ {
+  "set": "single",
+  "q": "patent for the Pathfinder engine",
+  "system": "graphrag_local",
+  "correct": 0,
+  "why": "says there is no information"
+ },
+ {
+  "set": "multi",
+  "q": "Which key locked the carriage, and where was it found?",
+  "system": "graphrag_local",
+  "correct": 0,
+  "why": "says the records do not show which key"
+ },
+ {
+  "set": "multi",
+  "q": "What did the arguing voice accuse Adrian of, and whose notebooks support that claim?",
+  "system": "hybrid",
+  "correct": 1,
+  "why": "right; the key missed the word 'stealing'"
+ },
+ {
+  "set": "multi",
+  "q": "What did the arguing voice accuse Adrian of, and whose notebooks support that claim?",
+  "system": "hybrid+graph",
+  "correct": 1,
+  "why": "right; says he filed Rohan's work as his own"
+ },
+ {
+  "set": "multi",
+  "q": "Which statement about a phone call is contradicted by Adrian's call log, and how long was the call really?",
+  "system": "graphrag_local",
+  "correct": 0,
+  "why": "wrong statement, and 4m12s called 72 seconds"
+ },
+ {
+  "set": "multi",
+  "q": "Which documents did Adrian give the journalist, and who controls that company?",
+  "system": "hybrid+graph",
+  "correct": 0,
+  "why": "says the records do not show who controls it"
+ },
+ {
+  "set": "multi",
+  "q": "Was the stationmaster on camera at the real time Adrian's heart was about to stop?",
+  "system": "hybrid",
+  "correct": 0,
+  "why": "no answer; the key matched the question's own words"
+ },
+ {
+  "set": "multi",
+  "q": "Was the stationmaster on camera at the real time Adrian's heart was about to stop?",
+  "system": "graphrag_local",
+  "correct": 0,
+  "why": "no answer; the key matched the question's own words"
+ },
+ {
+  "set": "multi_first_n",
+  "q": "At what real time was ticket PT-0412 sold, given the station clock error?",
+  "system": "graphrag_global",
+  "correct": 0,
+  "why": "gives 22:37, then says possibly 21:00"
+ }
+]

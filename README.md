@@ -18,6 +18,7 @@ accusation. See [Who decides what](#who-decides-what).
 | Deterministic game engine, case, evidence, contradictions, timeline, board, accusation | ✅ implemented & tested |
 | NPC dialogue: engine-planned, leak-checked, **scripted fallback when no LLM is configured** | ✅ implemented & tested with mocked providers; 🟡 not exercised against a live provider in this build |
 | Nazar (assistant), hybrid RAG with access control, retrieval eval | ✅ |
+| GraphRAG compared with hybrid RAG, and graph tools for the agent | ✅ evaluated; no clear win for the graph ([results](docs/RAG_AND_AGENTS.md#graphrag-vs-hybrid-rag)) |
 | Agent investigations (explicit state graph, typed permissioned tools) | ✅ |
 | ML: clue classifiers, lead ranking, anomaly detection; PyTorch TextCNN | ✅ trained & evaluated (results are modest — see [docs/ML.md](docs/ML.md)) |
 | React/TypeScript frontend | ✅ type-checked, built, 16 tests, driven manually in a browser |
@@ -107,7 +108,7 @@ backend/
     nazar/        assistant          rag/   embeddings, BM25, ACL retrieval, ingestion, evaluation
     agents/       explicit state graph + typed tools    ml/   datasets, sklearn, PyTorch, leads, anomaly, registry
     api/v1/       FastAPI routers   models.py  SQLAlchemy 2.x   jobs.py  persisted background jobs
-  alembic/        migrations        tests/   117 tests
+  alembic/        migrations        tests/   132 tests
 frontend/         React + TS + Vite + Tailwind SPA (src/pages, src/components, src/lib, src/test)
 docs/             architecture, schema, API, AI/NPC, case authoring, ML, RAG & agents, testing, deployment, security …
 ```
@@ -123,7 +124,7 @@ docs/             architecture, schema, API, AI/NPC, case authoring, ML, RAG & a
 ## Status & verification
 
 Commands actually executed during the build and their results are recorded in
-[docs/TESTING.md](docs/TESTING.md#verification-log). In short: backend `pytest` (117 tests), `ruff`, `mypy`; frontend
+[docs/TESTING.md](docs/TESTING.md#verification-log). In short: backend `pytest` (132 tests), `ruff`, `mypy`; frontend
 `tsc`, `vitest` (16 tests) and a production `vite build`; the ML training/evaluation CLI; a manual browser
 walk-through of title → guest login → new case → exploration → interrogation (with evidence presentation and a
 contradiction) → board linking. **Not executed:** PostgreSQL, Redis, Docker/Compose, the GitHub Actions workflow,

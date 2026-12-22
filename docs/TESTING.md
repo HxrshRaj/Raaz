@@ -3,7 +3,7 @@
 ```bash
 # backend (≈ 85 s)  — SQLite in a throwaway temp dir; LLM providers are mocked; no network
 cd backend && pip install -r requirements-dev.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu
-pytest                      # all 117 tests
+pytest                      # all 132 tests
 ruff check app tests && mypy app --ignore-missing-imports
 python -m app.cli validate-case
 
@@ -23,6 +23,7 @@ Run against PostgreSQL: `RAAZ_TEST_DATABASE_URL=postgresql+psycopg://… pytest`
 | `test_accusation.py` | **case solvable end-to-end via public API**, insufficient-evidence verdict, wrong-suspect consequences & evidence-based report, 3 strikes → cold → reopen, can't cite evidence you don't hold, idempotency, concurrent accusations, event order doesn't leak chronology, sequence scoring |
 | `test_board_timeline.py` | timeline validation (source mismatch, mixed clocks, impossible travel with clock offset), board validation against the record, contradiction via board link (once), move/delete/cascade/isolation, hypothesis evaluation |
 | `test_assistant.py` | Nazar (knows nothing it wasn't given, hint escalation, never names culprit, observed/interpretation/speculation, source ACL, injection, LLM rejection), **RAG ACL** (evidence, character, session scoping), retrieval-quality guard, **agents** (trace, only-held content, tool authorization, iteration limit, timeout, cancellation, node failure, isolation) |
+| `test_graphrag.py` (15) | graph contents, only held evidence in the graph, local/global search, expansion, neighbour/path/who-knows tools, answer keys match the source text, committed evaluation scores |
 | `test_ml.py` | label integrity, reproducible data, **no template/text leakage across splits**, preprocessing, classical vs majority baseline, selection on validation only, PyTorch early-stopping/checkpoint/round-trip/**seeded reproducibility**, model registry, inference API, **lead features never reference the solution / ranking independent of culprit**, anomaly detection |
 | `test_security_ops.py` | register/login/token tampering/expiry, bcrypt hashing, validation, **other players can't touch any route**, no forged truth via bodies, rate limits (429 + `Retry-After`), CORS, headers & error envelope, OpenAPI has no case content, audit log, metrics, **DB constraints**, **parallel inspections discover once**, background-job failure/retry/give-up, **Alembic migration matches models** |
 | `test_e2e_acceptance.py` | the 12-step journey: new investigation → enter station → clues → interviews → present evidence → contradiction → board → Nazar → theory → accusation → result → **leave & resume** with identical state |
@@ -34,13 +35,14 @@ Commands actually executed in the build environment (Windows 11, Python 3.11.9, 
 
 | Command | Result |
 |---|---|
-| `pytest` (backend) | **117 passed** |
+| `pytest` (backend) | **132 passed** |
 | `ruff check app tests` | clean |
 | `mypy app --ignore-missing-imports` | no issues (64 files) |
 | `python -m app.cli validate-case` | `aakhri_gaadi@1.0.0: OK` |
 | `alembic upgrade head` + `alembic check` (SQLite, inside a test) | passes, no drift |
 | `python -m app.cli train-ml` | models trained; metrics in [ML.md](ML.md) |
 | `python -m app.cli rag-eval` | recall@3 0.958, MRR 0.896 |
+| `python -m app.cli graph-eval --llm llama3.2:3b` | see [RAG_AND_AGENTS.md](RAG_AND_AGENTS.md#graphrag-vs-hybrid-rag) |
 | `npm run typecheck` / `npm test` / `vite build` | clean / **16 passed** / built |
 | Manual browser run (dev servers) | title → guest → new case → office → saloon search (evidence found, new hotspots appear) → interrogation (statement recorded; evidence presented → "Contradiction exposed!") → inventory → board pin + validated link; mobile layout checked |
 | `docker compose config` | parses |
