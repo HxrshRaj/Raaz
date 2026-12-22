@@ -13,6 +13,7 @@ os.environ.update(
     RAAZ_LLM_RATE_LIMIT_PER_MIN="100000",
     RAAZ_AGENT_RUNS_PER_HOUR="100000",
     RAAZ_LLM_PROVIDER="none",
+    RAAZ_LEAK_EMBEDDER="hashing",  # built in, so tests behave the same with or without fastembed
     RAAZ_ARTIFACTS_DIR=(_TMP / "artifacts").as_posix(),
     RAAZ_JWT_SECRET="test-secret-test-secret-test-secret-123",
 )

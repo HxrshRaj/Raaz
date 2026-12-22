@@ -1,0 +1,2 @@
+# Optional: a small local sentence-embedding model (ONNX, CPU, about 70 MB) for the paraphrase leak check.
+fastembed>=0.5

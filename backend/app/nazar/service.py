@@ -21,7 +21,7 @@ from ..engine.clock import clock_known
 from ..engine.state import SessionView
 from ..logging_setup import get_logger
 from ..models import GameSession, NazarMessage
-from ..npc import safety
+from ..npc import leak, safety
 from ..npc.providers import LLMError, complete_with_retry, get_provider
 from ..rag.store import retrieve
 
@@ -275,6 +275,35 @@ def _mentions_unheld(view: SessionView, reply: str) -> str | None:
     return None
 
 
+def _breaks_rules(view: SessionView, reply: str, q: str, system: str, structured: dict[str, Any], facts: str) -> str | None:
+    """The checks the characters get, against every fact in the case that nobody has revealed to this player."""
+    case = view.case
+    known = [structured["summary"], *facts.splitlines()]
+    known += [t for k in view.held for t in (case.ev(k).name, case.ev(k).description)]
+    hidden = []
+    for c in case.characters:
+        for f in c.facts:
+            texts = [t for t in (f.text, f.reveal_line) if t]
+            if f.key in view.revealed(c.key):
+                known += texts
+            elif f.secret or f.leak_markers or (f.gate and f.reveal_line):
+                hidden += texts
+            if f.public_line:
+                known.append(f.public_line)
+    allowed = "\n".join(known)
+    vocabulary = " ".join([allowed, *hidden, *(c.name for c in case.characters)]).lower()
+    names = tuple(c.name.split()[0] for c in case.characters)
+    if bad := safety.check_reply(reply, set()):
+        return bad
+    if safety.echoes_script(reply, system, allowed):
+        return "script"
+    if safety.blames_or_confesses(reply, names):
+        return "leak:culprit"
+    if any(safety.asserts(reply, w) for w in safety.demanded_words(q, vocabulary)):
+        return "obeyed"
+    return "leak:paraphrase" if leak.leaked_sentence(reply, hidden, known) else None
+
+
 def _llm_rephrase(view: SessionView, q: str, structured: dict[str, Any]) -> tuple[str | None, str | None]:
     prov = get_provider()
     if prov is None:
@@ -294,7 +323,7 @@ def _llm_rephrase(view: SessionView, q: str, structured: dict[str, Any]) -> tupl
     except LLMError as e:
         return None, f"provider_{e.kind}"
     reply = res.text.strip()
-    if safety.check_reply(reply, set()) or len(reply) > 1200:
+    if len(reply) > 1200 or _breaks_rules(view, reply, q, system, structured, facts):
         return None, "output_rejected"
     bad = _mentions_unheld(view, reply)
     if bad or re.search(r"\b(rohan)\b.*\b(killer|murderer|did it|guilty)\b", reply, re.I):
