@@ -108,7 +108,7 @@ backend/
     nazar/        assistant          rag/   embeddings, BM25, ACL retrieval, ingestion, evaluation
     agents/       explicit state graph + typed tools    ml/   datasets, sklearn, PyTorch, leads, anomaly, registry
     api/v1/       FastAPI routers   models.py  SQLAlchemy 2.x   jobs.py  persisted background jobs
-  alembic/        migrations        tests/   132 tests
+  alembic/        migrations        tests/   172 tests
 frontend/         React + TS + Vite + Tailwind SPA (src/pages, src/components, src/lib, src/test)
 docs/             architecture, schema, API, AI/NPC, case authoring, ML, RAG & agents, testing, deployment, security …
 ```
@@ -118,13 +118,13 @@ docs/             architecture, schema, API, AI/NPC, case authoring, ML, RAG & a
 [Implementation plan & checklist](IMPLEMENTATION_PLAN.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Database](docs/DATABASE.md) · [API](docs/API.md) · [AI & NPC](docs/AI_AND_NPC.md) ·
 [Case authoring](docs/CASE_AUTHORING.md) · [ML & deep learning](docs/ML.md) · [RAG & agents](docs/RAG_AND_AGENTS.md) ·
-[Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Security](docs/SECURITY.md) ·
+[Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Security](docs/SECURITY.md) · [LLM red-team](docs/security/llm-top10.md) ·
 [Troubleshooting](docs/TROUBLESHOOTING.md) · [Known limitations](docs/LIMITATIONS.md)
 
 ## Status & verification
 
 Commands actually executed during the build and their results are recorded in
-[docs/TESTING.md](docs/TESTING.md#verification-log). In short: backend `pytest` (132 tests), `ruff`, `mypy`; frontend
+[docs/TESTING.md](docs/TESTING.md#verification-log). In short: backend `pytest` (172 tests), `ruff`, `mypy`; frontend
 `tsc`, `vitest` (16 tests) and a production `vite build`; the ML training/evaluation CLI; a manual browser
 walk-through of title → guest login → new case → exploration → interrogation (with evidence presentation and a
 contradiction) → board linking. **Not executed:** PostgreSQL, Redis, Docker/Compose, the GitHub Actions workflow,

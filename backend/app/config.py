@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     llm_cost_per_1k_in_usd: float = 0.0  # set to track *estimated* cost; 0 = not tracked
     llm_cost_per_1k_out_usd: float = 0.0
 
+    # paraphrase leak check: fastembed (needs requirements-semantic.txt), hashing (built in), auto = fastembed if installed
+    leak_embedder: Literal["auto", "fastembed", "hashing"] = "auto"
+
     # Limits ----------------------------------------------------------
     rate_limit_per_min: int = 240
     llm_rate_limit_per_min: int = 30

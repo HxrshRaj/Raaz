@@ -3,7 +3,7 @@
 ```bash
 # backend (≈ 85 s)  — SQLite in a throwaway temp dir; LLM providers are mocked; no network
 cd backend && pip install -r requirements-dev.txt && pip install torch --index-url https://download.pytorch.org/whl/cpu
-pytest                      # all 132 tests
+pytest                      # all 172 tests
 ruff check app tests && mypy app --ignore-missing-imports
 python -m app.cli validate-case
 
@@ -35,7 +35,7 @@ Commands actually executed in the build environment (Windows 11, Python 3.11.9, 
 
 | Command | Result |
 |---|---|
-| `pytest` (backend) | **132 passed** |
+| `pytest` (backend) | **171 passed, 1 expected failure** (a known limit of the built-in leak check) |
 | `ruff check app tests` | clean |
 | `mypy app --ignore-missing-imports` | no issues (64 files) |
 | `python -m app.cli validate-case` | `aakhri_gaadi@1.0.0: OK` |
