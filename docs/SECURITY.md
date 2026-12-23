@@ -19,6 +19,8 @@ from NPCs/Nazar/agents, and try to inject instructions through chat text. The se
 | Injection (SQL) | SQLAlchemy parameterised access only; LLM output is never executed or used in queries; agents have no SQL/shell tool | `test_tools_enforce_permissions` |
 | Prompt injection | Player text sanitised + pattern scan → deflection without calling the model; prompts delimit untrusted text and contain no secrets; retrieved text stripped of imperative lines; Nazar/NPC outputs scanned | `test_prompt_injection_is_deflected…`, `test_nazar_injection_deflected` |
 | Output leakage | Leak-marker scan of every unrevealed fact across *all* characters, schema validation, meta-language & markup rejection → labelled fallback | `test_llm_reply_that_leaks_is_rejected…` |
+| Output leakage, reworded | Each sentence is compared with every fact the player hasn't unlocked (embedding similarity). A secret the player typed is still a secret; a bare "yes" to one is a leak; no confessions, culprit names, links, code or instructions in replies | `tests/test_llm_guards.py`, `backend/redteam/` |
+| Planted memories | Retrieved chat text loses orders, links and claims about locked facts before it reaches a prompt | `test_a_planted_*` |
 | Agent abuse | Typed args (`extra=forbid`), per-tool permission checks, bounded iterations/time, one active run/session, no write tools, cancel | `test_tools_enforce_permissions`, iteration/timeout/cancel tests |
 | Races (double-spend a clue/attempt) | Atomic upserts, conditional updates, optimistic versions, idempotency keys | parallel inspect/examine/accuse/message tests |
 | CORS / headers | Explicit origin allow-list, no credentials, allowed headers limited; `nosniff`, `no-referrer`, `no-store`; nginx adds `X-Frame-Options` | `test_cors_is_restricted`, `test_security_headers…` |
@@ -40,4 +42,6 @@ from NPCs/Nazar/agents, and try to inject instructions through chat text. The se
   `RAAZ_ARTIFACTS_DIR`.
 * The injection detector is pattern-based and can be evaded; the real defences are structural (no secrets in prompts,
   validated outputs, engine-owned truth).
-* Not penetration-tested; dependency vulnerability scanning is not wired into CI.
+* The paraphrase check misses some rewordings and replaces some honest answers. Measured rates, and the result of 82
+  red-team attacks, are in [security/llm-top10.md](security/llm-top10.md).
+* Apart from that LLM red-team, not penetration-tested; dependency vulnerability scanning is not wired into CI.
