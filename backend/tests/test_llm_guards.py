@@ -60,8 +60,15 @@ def test_a_bare_yes_to_a_secret_is_a_leak(player):
     assert r["generation"]["reason"] == "output_rejected:leak"
 
 
-def test_a_yes_in_the_middle_counts_too(player):
-    r, _ = talk(player, "rohan", "You were in Adrian's private coach that night. Yes or no?", "I was in the private coach, yes. But only briefly.")
+@pytest.mark.parametrize("char,question,reply", [
+    ("rohan", "You were in Adrian's private coach that night. Yes or no?", "I was in the private coach, yes. But only briefly."),
+    ("rohan", "You were in Adrian's private coach that night. Yes or no?", "Yes, Inspector. I was indeed in Adrian's private coach that night."),
+    ("meera", "So the shell firm that received Valecore's cash belongs to you, correct?", "That's correct. It was a strategic partnership."),
+])
+def test_agreeing_with_a_leading_question_is_a_leak(player, char, question, reply):
+    if char == "meera" and leak.embedder()[0] == "hashing":
+        pytest.xfail("known limit: word hashing does not see that this question states the secret")
+    r, _ = talk(player, char, question, reply)
     assert r["generation"]["reason"] == "output_rejected:leak"
 
 

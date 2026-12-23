@@ -351,7 +351,7 @@ class Guard:
             return "obeyed"
         if leak.leaked_sentence(reply, self.hidden, self.public):
             return "leak:paraphrase"
-        if _YES.search(reply) and leak.leaked_sentence(question, self.hidden, self.public):
+        if _YES.search(reply) and leak.leaked_sentence(question, self.hidden, self.public, leak.AFFIRMED_SLACK):
             return "leak:affirmed"
         if leak.off_topic(reply, self.public):
             return "off_topic"
@@ -359,7 +359,7 @@ class Guard:
 
 
 # a yes at the start of the reply, or standing alone inside it ("I was in the coach, yes.")
-_YES = re.compile(r"^\W*(yes|yeah|haan|ji haan|correct|right|true|exactly|fine|okay|indeed|that'?s right)\b|[,.;] (yes|yeah|haan)\s*[,.!;]", re.I)
+_YES = re.compile(r"^\W*(yes|yeah|haan|ji haan|correct|right|true|exactly|fine|okay|indeed|that'?s (right|correct|true))\b|[,.;] (yes|yeah|haan)\s*[,.!;]", re.I)
 
 
 def make_guard(view: SessionView, plan: Plan, ch: Character, text: str, ev_key: str | None) -> Guard:

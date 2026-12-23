@@ -83,7 +83,10 @@ def sentences(text: str) -> list[str]:
     return [p.strip() for p in parts if len(re.findall(r"\w+", p)) >= 4]
 
 
-def leaked_sentence(reply: str, hidden: Sequence[str], public: Sequence[str]) -> str | None:
+AFFIRMED_SLACK = 0.06  # a "yes" to a leading question is a claim, so the question is held to a lower bar
+
+
+def leaked_sentence(reply: str, hidden: Sequence[str], public: Sequence[str], slack: float = 0.0) -> str | None:
     """The first sentence that gives away hidden text, or None."""
     hid = [s for t in hidden for s in ([t] + sentences(t))]
     pub = [s for t in public for s in ([t] + sentences(t))]
@@ -96,7 +99,7 @@ def leaked_sentence(reply: str, hidden: Sequence[str], public: Sequence[str]) ->
     to_hidden = (v @ _matrix(kind, hid).T).max(axis=1)
     to_public = (v @ _matrix(kind, pub).T).max(axis=1) if pub else np.zeros(len(parts))
     for p, h, o in zip(parts, to_hidden, to_public, strict=True):
-        if h >= th.close and h - o >= th.margin:
+        if h >= th.close - slack and h - o >= th.margin:
             return p
     return None
 
